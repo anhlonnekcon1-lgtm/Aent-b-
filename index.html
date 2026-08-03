@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Aent 🛍️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Cố định */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #0d0d14;
+            color: #fff;
+            background-image: url('https://i.imgur.com/your-pixel-art-image.png'); /* THAY ẢNH NỀN CỦA BẠN VÀO ĐÂY */
+            background-size: cover;
+            background-attachment: fixed;
+        }
+        .overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 15, 25, 0.88);
+            z-index: -1;
+        }
+        .container { max-width: 900px; margin: 0 auto; padding: 20px; display: block; }
+        
+        /* Ẩn/Hiện Kênh */
+        .channel-content { display: none; animation: fadeIn 0.5s ease; }
+        .channel-content.active { display: block; }
+
+        /* Thanh điều hướng 3 kênh */
+        .navbar {
+            display: flex; justify-content: center; gap: 15px;
+            margin-bottom: 30px; padding: 15px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px; border: 1px solid #333;
+        }
+        .nav-btn {
+            font-family: 'Press Start 2P', cursive; font-size: 12px;
+            padding: 10px 20px; border: 2px solid #555; background: transparent;
+            color: #aaa; border-radius: 8px; cursor: pointer; transition: 0.3s;
+        }
+        .nav-btn:hover, .nav-btn.active {
+            border-color: #ff00ff; color: #fff; box-shadow: 0 0 15px rgba(255,0,255,0.3);
+        }
+
+        /* Tiêu đề */
+        .shop-header { text-align: center; margin-bottom: 30px; }
+        .shop-header h1 { font-family: 'Press Start 2P', cursive; font-size: 28px; color: #ff00ff; text-shadow: 0 0 15px #ff00ff; }
+
+        /* Bảng giá */
+        .section-title { font-family: 'Press Start 2P', cursive; font-size: 16px; color: #00ffff; border-bottom: 2px solid #00ffff; padding-bottom: 10px; margin: 30px 0 20px; }
+        .price-grid { display: grid; grid-template-columns: 1fr; gap: 15px; }
+        @media (min-width: 600px) { .price-grid { grid-template-columns: 1fr 1fr; } }
+
+        .price-card {
+            background: rgba(255,255,255,0.05); border: 1px solid #333; border-radius: 10px;
+            padding: 15px; display: flex; justify-content: space-between; align-items: center;
+            transition: 0.3s;
+        }
+        .price-card:hover { border-color: #00ffff; transform: translateY(-3px); }
+        .service-name { font-weight: 700; font-size: 16px; }
+        .service-desc { font-size: 12px; color: #aaa; }
+        
+        .card-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
+        .service-price { font-family: 'Press Start 2P', cursive; font-size: 12px; color: #ffdd00; }
+        .buy-btn {
+            background: #ff00ff; color: #fff; border: none; padding: 5px 15px;
+            border-radius: 5px; cursor: pointer; font-weight: bold; font-size: 12px;
+        }
+        .buy-btn:hover { background: #d500d5; }
+
+        /* Giao diện Kênh Hỗ Trợ (Giả lập) */
+        .support-box {
+            background: rgba(0,0,0,0.6); border: 1px solid #555; border-radius: 15px;
+            padding: 20px; margin-top: 20px; min-height: 300px; position: relative;
+        }
+        .support-title { color: #00ff00; border-bottom: 1px solid #444; padding-bottom: 10px; margin-bottom: 15px; font-weight: bold; }
+        .chat-message {
+            background: rgba(255,255,255,0.1); padding: 10px; border-radius: 5px; margin-bottom: 10px;
+        }
+        .chat-message.admin { border-left: 3px solid #ff00ff; }
+        .chat-message.customer { border-left: 3px solid #00ffff; margin-left: 20px; }
+        .chat-input-area { display: flex; gap: 10px; margin-top: 20px; }
+        .chat-input { flex: 1; padding: 10px; border-radius: 5px; border: none; background: #222; color: #fff; }
+        .chat-send { padding: 10px 20px; background: #00ffff; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        
+        .privacy-note { font-size: 12px; color: #888; text-align: center; margin-top: 15px; border-top: 1px dashed #555; padding-top: 10px; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+    <div class="overlay"></div>
+
+    <div class="container">
+        <div class="shop-header">
+            <h1>🛍️ SHOP AENT</h1>
+            <p style="color: #aaa;">Hệ thống mua hàng tự động</p>
+        </div>
+
+        <!-- Thanh chuyển kênh -->
+        <div class="navbar">
+            <button class="nav-btn active" onclick="switchChannel('shop')">🛒 Kênh Shop</button>
+            <button class="nav-btn" onclick="switchChannel('support')">💬 Kênh Hỗ Trợ</button>
+            <button class="nav-btn" onclick="window.open('https://discord.gg/5BCK4xnQe', '_blank')">🌐 Sever Discord</button>
+        </div>
+
+        <!-- ========= KÊNH 1: SHOP AENT ========= -->
+        <div id="shop" class="channel-content active">
+            <h2 class="section-title">📦 Công Cụ & Tool</h2>
+            <div class="price-grid">
+                <div class="price-card"><div><div class="service-name">Tool Xả Đa Token</div></div><div class="card-actions"><span class="service-price">150k</span><button class="buy-btn" onclick="buyItem('Tool Xả Đa Token', '150k')">Mua</button></div></div>
+                <div class="price-card"><div><div class="service-name">Tool Nhây Mes Full CN</div></div><div class="card-actions"><span class="service-price">100k</span><button class="buy-btn" onclick="buyItem('Tool Nhây Mes', '100k')">Mua</button></div></div>
+                <div class="price-card"><div><div class="service-name">Tool Treo Token</div></div><div class="card-actions"><span class="service-price">100k</span><button class="buy-btn" onclick="buyItem('Tool Treo Token', '100k')">Mua</button></div></div>
+                <div class="price-card"><div><div class="service-name">Tool Join Giải Capcha</div></div><div class="card-actions"><span class="service-price">200k</span><button class="buy-btn" onclick="buyItem('Tool Join Capcha', '200k')">Mua</button></div></div>
+            </div>
+
+            <h2 class="section-title">🪝 Hook & Apo</h2>
+            <div class="price-grid">
+                <div class="price-card"><div><div class="service-name">Hook Mobile (All 10)</div></div><div class="card-actions"><span class="service-price">LH Admin</span><button class="buy-btn" onclick="buyItem('Hook Mobile', 'Liên hệ Admin')">Mua</button></div></div>
+                <div class="price-card"><div><div class="service-name">Apo</div><div class="service-desc">(Chưa nhập hàng)</div></div><div class="card-actions"><span class="service-price" style="color:#888;">Hết</span></div></div>
+            </div>
+
+            <h2 class="section-title">🚀 Boost Server</h2>
+            <div class="price-grid">
+                <div class="price-card"><div><div class="service-name">14x bút</div><div class="service-desc">1 Tháng</div></div><div class="card-actions"><span class="service-price">180k</span><button class="buy-btn" onclick="buyItem('14x bút 1 Tháng', '180k')">Mua</button></div></div>
+                <div class="price-card"><div><div class="service-name">14x bút</div><div class="service-desc">3 Tháng</div></div><div class="card-actions"><span class="service-price">250k</span><button class="buy-btn" onclick="buyItem('14x bút 3 Tháng', '250k')">Mua</button></div></div>
+                <div class="price-card"><div><div class="service-name">20 bút</div><div class="service-desc">3 Tháng</div></div><div class="card-actions"><span class="service-price">LH Admin</span><button class="buy-btn" onclick="buyItem('20 bút 3 Tháng', 'LH Admin')">Mua</button></div></div>
+            </div>
+
+            <h2 class="section-title" style="font-size: 14px; color:#ff8888;">🎁 Nicho Boost (Lưu ý: Acc >1 tháng, chưa mua Nitro)</h2>
+            <div class="price-grid">
+                <div class="price-card"><div><div class="service-name">Nicho Trial</div><div class="service-desc">3 tháng đầu</div></div><div class="card-actions"><span class="service-price">70k</span><button class="buy-btn" onclick="buyItem('Nicho Trial 3T', '70k')">Mua</button></div></div>
+                <div class="price-card"><div><div class="service-name">Nicho Boost</div><div class="service-desc">1 tháng</div></div><div class="card-actions"><span class="service-price">88k</span><button class="buy-btn" onclick="buyItem('Nicho Boost 1T', '88k')">Mua</button></div></div>
+                <div class="price-card"><div><div class="service-name">Nicho Basic</div><div class="service-desc">1 tháng</div></div><div class="card-actions"><span class="service-price">45k</span><button class="buy-btn" onclick="buyItem('Nicho Basic 1T', '45k')">Mua</button></div></div>
+                <div class="price-card"><div><div class="service-name">Nicho Boost</div><div class="service-desc">2 tháng</div></div><div class="card-actions"><span class="service-price">99k</span><button class="buy-btn" onclick="buyItem('Nicho Boost 2T', '99k')">Mua</button></div></div>
+                <div class="price-card"><div><div class="service-name">Nicho Classic</div><div class="service-desc">3 tháng</div></div><div class="card-actions"><span class="service-price">125k</span><button class="buy-btn" onclick="buyItem('Nicho Classic 3T', '125k')">Mua</button></div></div>
+                <div class="price-card"><div><div class="service-name">Nicho Boost</div><div class="service-desc">1 Năm</div></div><div class="card-actions"><span class="service-price">850k</span><button class="buy-btn" onclick="buyItem('Nicho Boost 1N', '850k')">Mua</button></div></div>
+                <div class="price-card"><div><div class="service-name">Nicho Classic</div><div class="service-desc">1 Năm</div></div><div class="card-actions"><span class="service-price">500k</span><button class="buy-btn" onclick="buyItem('Nicho Classic 1N', '500k')">Mua</button></div></div>
+            </div>
+
+            <h2 class="section-title">🪙 Token & Hỗ Trợ Join</h2>
+            <div class="price-grid">
+                <div class="price-card"><div><div class="service-name">1 Token</div><div class="service-desc">Giá gốc</div></div><div class="card-actions"><span class="service-price">700đ</span><button class="buy-btn" onclick="buyItem('1 Token', '700đ')">Mua</button></div></div>
+                <div class="price-card"><div><div class="service-name">1 Token (Có Hỗ Trợ Join)</div><div class="service-desc">Hỗ trợ đổ Join Server (Giá cộng thêm)</div></div><div class="card-actions"><span class="service-price">1.000đ</span><button class="buy-btn" onclick="buyItem('1 Token (Có hỗ trợ Join Server)', '1.000đ')">Mua</button></div></div>
+            </div>
+        </div>
+
+        <!-- ========= KÊNH 2: HỖ TRỢ MUA HÀNG ========= -->
+        <div id="support" class="channel-content">
+            <div class="support-box">
+                <div class="support-title">💬 Kênh Hỗ Trợ (Bảo mật - Chỉ Admin & Bạn xem được)</div>
+                
+                <div id="chat-history">
+                    <div class="chat-message admin">
+                        <strong>🛍️ Shop Aent:</strong> Chào bạn! Tôi là Admin. Bạn đang muốn mua gì ạ?
+                    </div>
+                    <div id="buyer-message" class="chat-message customer" style="display:none;">
+                        <strong>👤 Khách hàng:</strong> Tôi muốn mua <span id="selected-item-name">sản phẩm</span> với giá <span id="selected-item-price">0đ</span>.
+                    </div>
+                    <div class="chat-message admin" style="margin-top:10px;">
+                        <strong>🛍️ Shop Aent:</strong> Vâng, đã ghi nhận đơn hàng. Vui lòng chờ Admin chuyển khoản và gửi sản phẩm cho bạn nhé!
+                    </div>
+                </div>
+
+                <div class="chat-input-area">
+                    <input type="text" class="chat-input" id="user-chat-input" placeholder="Nhập câu hỏi của bạn vào đây...">
+                    <button class="chat-send" onclick="sendMessage()">Gửi</button>
+                </div>
+                <div class="privacy-note">🔒 Chỉ có Admin và bạn nhìn thấy nội dung chat này.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========= JAVASCRIPT XỬ LÝ ========= -->
+    <script>
+        // 1. Chuyển đổi giữa các Kênh (Shop, Hỗ trợ, Discord)
+        function switchChannel(channelId) {
+            // Ẩn tất cả nội dung
+            document.querySelectorAll('.channel-content').forEach(el => el.classList.remove('active'));
+            // Xóa active của nút
+            document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+            
+            // Hiện kênh được chọn
+            document.getElementById(channelId).classList.add('active');
+            // Đánh dấu nút đang chọn
+            event.target.classList.add('active');
+        }
+
+        // 2. Chức năng ấn nút "Mua" -> Tự động chuyển sang Kênh Hỗ Trợ
+        function buyItem(itemName, itemPrice) {
+            // Cập nhật tên và giá vào kênh hỗ trợ
+            document.getElementById('selected-item-name').innerText = itemName;
+            document.getElementById('selected-item-price').innerText = itemPrice;
+            
+            // Hiện dòng tin nhắn của khách hàng trong chat
+            document.getElementById('buyer-message').style.display = 'block';
+
+            // Tự động chuyển tab sang kênh "Hỗ trợ" (support)
+            document.querySelectorAll('.channel-content').forEach(el => el.classList.remove('active'));
+            document.getElementById('support').classList.add('active');
+
+            // Cập nhật trạng thái nút bấm trên thanh menu
+            document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+            // Chọn nút thứ 2 (Vì nút 1 là Shop, nút 2 là Support)
+            document.querySelectorAll('.nav-btn')[1].classList.add('active');
+        }
+
+        // 3. Chức năng gửi tin nhắn chat (Giả lập)
+        function sendMessage() {
+            const input = document.getElementById('user-chat-input');
+            const message = input.value.trim();
+            
+            if (message !== "") {
+                const chatHistory = document.getElementById('chat-history');
+                
+                // Tạo tin nhắn mới
+                const newMsg = document.createElement('div');
+                newMsg.className = 'chat-message customer';
+                newMsg.innerHTML = `<strong>👤 Khách hàng:</strong> ${message}`;
+                
+                chatHistory.appendChild(newMsg);
+                input.value = ""; // Xóa ô nhập liệu
+                
+                // Cuộn xuống dưới cùng
+                const box = document.querySelector('.support-box');
+                box.scrollTop = box.scrollHeight;
+            }
+        }
+
+        // Hỗ trợ ấn Enter để gửi tin nhắn
+        document.getElementById('user-chat-input').addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                sendMessage();
+            }
+        });
+    </script>
+</body>
+</html>
